@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вузы СПб — Навигатор абитуриента СПб</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-icon" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="50" fill="#000000"/>
+          <path d="M64 36L31 48L45 55L52 69Z" fill="#ffffff" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span>Навигатор СПб</span>
+      <span class="brand-tag">2026</span>
+    </a>
+
+    <div class="nav-links" role="navigation" aria-label="Основная навигация">
+      <a href="index.html">Калькулятор ЕГЭ</a>
+      <a href="programs.html">Все направления</a>
+      <a href="universities.html" class="active">Вузы СПб</a>
+      <a href="about.html">О проекте</a>
+    </div>
+
+    <div class="nav-actions">
+      <button type="button" class="theme-btn" id="themeToggle" title="Переключить тему" aria-label="Переключить светлую или тёмную тему"></button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-eyebrow">
+    <span class="pulse-dot" aria-hidden="true"></span>
+    Кампусы и история ведущих университетов города
+  </div>
+  <h1>Университеты Санкт-Петербурга</h1>
+  <p class="hero-sub">Фотографии главных корпусов, ключевые особенности каждого вуза и быстрый переход к его направлениям подготовки.</p>
+</header>
+
+<main class="container">
+  <div class="panel" style="margin-bottom: 22px;">
+    <div class="toolbar" style="margin-bottom: 12px;">
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input type="search" id="uniSearch" class="search-input" placeholder="Поиск по названию вуза, метро или описанию...">
+      </div>
+    </div>
+
+    <div class="filter-pills" id="uniFocusPills" role="group" aria-label="Фильтр по профилю вуза">
+      <button type="button" class="filter-pill active" data-focus="all">Все вузы</button>
+      <button type="button" class="filter-pill" data-focus="IT и инженерия">IT и инженерия</button>
+      <button type="button" class="filter-pill" data-focus="Классический">Классические</button>
+      <button type="button" class="filter-pill" data-focus="Экономика">Экономика</button>
+    </div>
+  </div>
+
+  <div id="universitiesGrid" class="uni-gallery-grid"></div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span>Учебный проект • Навигатор абитуриента Санкт-Петербурга</span>
+    <div class="footer-links">
+      <a href="index.html">Калькулятор ЕГЭ</a>
+      <a href="programs.html">Все направления</a>
+      <a href="about.html">О проекте</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

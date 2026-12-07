@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>О проекте — Навигатор абитуриента СПб</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-icon" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="50" fill="#000000"/>
+          <path d="M64 36L31 48L45 55L52 69Z" fill="#ffffff" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span>Навигатор СПб</span>
+      <span class="brand-tag">2026</span>
+    </a>
+
+    <div class="nav-links" role="navigation" aria-label="Основная навигация">
+      <a href="index.html">Калькулятор ЕГЭ</a>
+      <a href="programs.html">Все направления</a>
+      <a href="universities.html">Вузы СПб</a>
+      <a href="about.html" class="active">О проекте</a>
+    </div>
+
+    <div class="nav-actions">
+      <button type="button" class="theme-btn" id="themeToggle" title="Переключить тему" aria-label="Переключить светлую или тёмную тему"></button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-eyebrow">
+    <span class="pulse-dot" aria-hidden="true"></span>
+    Методика и источники данных
+  </div>
+  <h1>О проекте «Навигатор СПб»</h1>
+  <p class="hero-sub">Интерактивный помощник для выпускников, который за секунды сопоставляет результаты ЕГЭ с требованиями ведущих вузов Санкт-Петербурга.</p>
+</header>
+
+<main class="content-narrow">
+  <section class="panel" style="margin-bottom: 18px;">
+    <h2 class="panel-title">Как рассчитываются шансы</h2>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">ШАГ 01</div>
+        <h3>Подбор комбинации</h3>
+        <p>Если вы выбрали 4 и более предметов, алгоритм автоматически берёт три профильных ЕГЭ, нужных для конкретной программы.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">ШАГ 02</div>
+        <h3>Проверка порогов</h3>
+        <p>Каждый предмет сравнивается с минимальным баллом вуза. При недоборе хотя бы по одному экзамену подача документов невозможна.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">ШАГ 03</div>
+        <h3>Сравнение + ИД</h3>
+        <p>Баллы по трём предметам суммируются с индивидуальными достижениями (до +10) и сверяются с проходным баллом прошлой кампании.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" style="margin-bottom: 18px;">
+    <h2 class="panel-title">Шкала оценки шансов</h2>
+    <div class="legend-grid">
+      <div class="legend-item">
+        <span class="status-badge ok">Высокие шансы</span>
+        <p>Ваша сумма с ИД равна или превышает проходной балл прошлой приёмной кампании.</p>
+      </div>
+      <div class="legend-item">
+        <span class="status-badge warn">Пограничный балл</span>
+        <p>До проходного не хватает от 1 до 15 баллов — имеет смысл участвовать в конкурсе приоритетов.</p>
+      </div>
+      <div class="legend-item">
+        <span class="status-badge bad">Низкие шансы</span>
+        <p>Отставание от проходного превышает 15 баллов — стоит рассмотреть целевое или контрактное обучение.</p>
+      </div>
+      <div class="legend-item">
+        <span class="status-badge bad">Не пройден порог</span>
+        <p>По одному из профильных предметов балл ниже минимального требования данного университета.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" style="margin-bottom: 18px;">
+    <h2 class="panel-title">Официальные приёмные комиссии</h2>
+    <p style="color: var(--text-secondary); font-size: 0.88rem; margin: 8px 0 0;">
+      В демонстрационной версии используются ориентировочные значения. Актуальное количество бюджетных мест, проходные баллы и правила приёма обязательно уточняйте на порталах вузов:
+    </p>
+    <div class="uni-links-grid">
+      <a href="https://abit.itmo.ru" target="_blank" rel="noopener noreferrer" class="uni-link-card">
+        <div>
+          <div class="uni-link-title">Университет ИТМО</div>
+          <div class="uni-link-sub">abit.itmo.ru • IT, фотоника, биотехнологии</div>
+        </div>
+        <span>↗</span>
+      </a>
+      <a href="https://abiturient.spbu.ru" target="_blank" rel="noopener noreferrer" class="uni-link-card">
+        <div>
+          <div class="uni-link-title">СПбГУ</div>
+          <div class="uni-link-sub">abiturient.spbu.ru • Классический университет</div>
+        </div>
+        <span>↗</span>
+      </a>
+      <a href="https://enroll.spbstu.ru" target="_blank" rel="noopener noreferrer" class="uni-link-card">
+        <div>
+          <div class="uni-link-title">Политех (СПбПУ)</div>
+          <div class="uni-link-sub">enroll.spbstu.ru • Инженерия, IT, экономика</div>
+        </div>
+        <span>↗</span>
+      </a>
+      <a href="https://etu.ru/ru/abiturientam/" target="_blank" rel="noopener noreferrer" class="uni-link-card">
+        <div>
+          <div class="uni-link-title">СПбГЭТУ «ЛЭТИ»</div>
+          <div class="uni-link-sub">etu.ru • Электротехника, автоматика, IT</div>
+        </div>
+        <span>↗</span>
+      </a>
+      <a href="https://priem.guap.ru" target="_blank" rel="noopener noreferrer" class="uni-link-card">
+        <div>
+          <div class="uni-link-title">ГУАП</div>
+          <div class="uni-link-sub">priem.guap.ru • Аэрокосмос, приборостроение</div>
+        </div>
+        <span>↗</span>
+      </a>
+      <a href="https://spb.hse.ru/ba/" target="_blank" rel="noopener noreferrer" class="uni-link-card">
+        <div>
+          <div class="uni-link-title">НИУ ВШЭ — Санкт-Петербург</div>
+          <div class="uni-link-sub">spb.hse.ru • Экономика, менеджмент, анализ данных</div>
+        </div>
+        <span>↗</span>
+      </a>
+      <a href="https://priem.unecon.ru" target="_blank" rel="noopener noreferrer" class="uni-link-card">
+        <div>
+          <div class="uni-link-title">СПбГЭУ</div>
+          <div class="uni-link-sub">priem.unecon.ru • Экономика, финансы, менеджмент</div>
+        </div>
+        <span>↗</span>
+      </a>
+      <a href="https://priem.spmi.ru" target="_blank" rel="noopener noreferrer" class="uni-link-card">
+        <div>
+          <div class="uni-link-title">Горный университет</div>
+          <div class="uni-link-sub">priem.spmi.ru • Химические технологии, недропользование</div>
+        </div>
+        <span>↗</span>
+      </a>
+      <a href="https://priem.voenmeh.ru" target="_blank" rel="noopener noreferrer" class="uni-link-card">
+        <div>
+          <div class="uni-link-title">БГТУ «ВОЕНМЕХ»</div>
+          <div class="uni-link-sub">priem.voenmeh.ru • Робототехника, аэрокосмос, IT</div>
+        </div>
+        <span>↗</span>
+      </a>
+      <a href="https://technolog.edu.ru/abiturientu" target="_blank" rel="noopener noreferrer" class="uni-link-card">
+        <div>
+          <div class="uni-link-title">СПбГТИ(ТУ) (Техноложка)</div>
+          <div class="uni-link-sub">technolog.edu.ru • Химическая технология, биотех, IT</div>
+        </div>
+        <span>↗</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 class="panel-title">Частые вопросы</h2>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>Сохраняются ли введённые баллы при переходе по страницам?</summary>
+        <p>Да, выбранные предметы, баллы ЕГЭ и индивидуальные достижения сохраняются локально в браузере, поэтому при переходе в каталог или повторном открытии сайта данные не потеряются.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Как учитываются 4 и более выбранных предмета?</summary>
+        <p>Калькулятор проверяет, есть ли среди ваших предметов все три обязательных ЕГЭ для каждой программы, и складывает баллы именно по этим трём экзаменам плюс ИД.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Можно ли выбрать светлую тему оформления?</summary>
+        <p>Да, нажмите на кнопку переключения темы в правом верхнем углу навигационной панели.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span>Учебный проект • Навигатор абитуриента Санкт-Петербурга</span>
+    <div class="footer-links">
+      <a href="index.html">Калькулятор ЕГЭ</a>
+      <a href="programs.html">Все направления</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

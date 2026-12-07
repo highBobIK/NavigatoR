@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Навигатор абитуриента СПб — Калькулятор ЕГЭ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-icon" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="50" fill="#000000"/>
+          <path d="M64 36L31 48L45 55L52 69Z" fill="#ffffff" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span>Навигатор СПб</span>
+      <span class="brand-tag">2026</span>
+    </a>
+
+    <div class="nav-links" role="navigation" aria-label="Основная навигация">
+      <a href="index.html" class="active">Калькулятор ЕГЭ</a>
+      <a href="programs.html">Все направления</a>
+      <a href="universities.html">Вузы СПб</a>
+      <a href="about.html">О проекте</a>
+    </div>
+
+    <div class="nav-actions">
+      <button type="button" class="theme-btn" id="themeToggle" title="Переключить тему" aria-label="Переключить светлую или тёмную тему"></button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-eyebrow">
+    <span class="pulse-dot" aria-hidden="true"></span>
+    Подбор программ бакалавриата в вузах Санкт-Петербурга
+  </div>
+  <h1>Калькулятор поступления по ЕГЭ</h1>
+  <p class="hero-sub">Отметьте сдаваемые экзамены, задайте баллы и индивидуальные достижения — сервис мгновенно оценит шансы в топовых вузах СПб.</p>
+</header>
+
+<main class="container calc-grid">
+  <section class="panel sticky-panel" aria-labelledby="calc-step-1">
+    <div class="panel-header">
+      <h2 class="panel-title" id="calc-step-1">
+        <span class="step-badge">1</span>
+        Предметы и баллы
+      </h2>
+    </div>
+
+    <div class="presets-row" aria-label="Быстрые пресеты">
+      <button type="button" class="preset-chip" data-preset="it">ИТ 275+</button>
+      <button type="button" class="preset-chip" data-preset="eng">Инженер 235+</button>
+      <button type="button" class="preset-chip" data-preset="econ">Эконом 265+</button>
+      <button type="button" class="preset-chip" data-preset="hum">Гум 270+</button>
+      <button type="button" class="preset-chip reset" data-preset="reset">Сбросить</button>
+    </div>
+
+    <div id="subjects" class="subjects-list"></div>
+
+    <div class="bonus-box">
+      <div class="bonus-top">
+        <label for="bonusSlider" class="bonus-label">Индивидуальные достижения (ИД)</label>
+        <span class="bonus-pill" id="bonusValue">+0 б.</span>
+      </div>
+      <input type="range" id="bonusSlider" class="score-slider" min="0" max="10" value="0" style="--pct: 0%;">
+      <div class="bonus-hint">Медаль, ГТО, волонтёрство или олимпиады (до +10 баллов к сумме).</div>
+    </div>
+
+    <div class="summary-card">
+      <div>
+        <div class="summary-label">Сумма выбранных + ИД</div>
+        <div class="summary-sub" id="summaryNote">Если выбрано 4+ предмета, считаются нужные 3</div>
+      </div>
+      <div class="summary-value" id="total">0</div>
+    </div>
+  </section>
+
+  <section aria-labelledby="calc-step-2">
+    <div class="results-header">
+      <h2 class="panel-title" id="calc-step-2">
+        <span class="step-badge">2</span>
+        Подходящие программы
+      </h2>
+    </div>
+
+    <div class="results-stats" id="resultsStats"></div>
+
+    <div class="toolbar">
+      <div class="filter-pills" id="statusFilterPills" role="group" aria-label="Фильтр по шансам">
+        <button type="button" class="filter-pill active" data-status="all">Все</button>
+        <button type="button" class="filter-pill" data-status="ok">Высокие шансы</button>
+        <button type="button" class="filter-pill" data-status="warn">Пограничный</button>
+        <button type="button" class="filter-pill" data-status="bad">Не хватает</button>
+      </div>
+
+      <div class="toolbar-right">
+        <select id="calcUniFilter" class="select-control" aria-label="Фильтр по университету">
+          <option value="all">Все вузы</option>
+        </select>
+        <select id="calcSort" class="select-control" aria-label="Сортировка программ">
+          <option value="chance">Сначала лучшие шансы</option>
+          <option value="passing-desc">Проходной балл ↓</option>
+          <option value="passing-asc">Проходной балл ↑</option>
+          <option value="places-desc">Больше бюджетных мест</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="results" class="cards-stack"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span>Учебный проект • Навигатор абитуриента Санкт-Петербурга</span>
+    <div class="footer-links">
+      <a href="programs.html">Каталог программ</a>
+      <a href="about.html">Методика расчёта</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
